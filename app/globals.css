@@ -587,18 +587,18 @@ h1,h2,h3,h4{ font-family:var(--font-display); font-weight:400; line-height:1.25;
 
 /* divine ambient music control */
 .ambient-music-button{
-  position:fixed; left:1.5rem; bottom:1.5rem; z-index:400;
-  display:flex; align-items:center; gap:.65rem;
-  min-height:50px; padding:.72rem 1.15rem;
+  position:fixed; left:54%; top:16px; z-index:600;
+  display:flex; align-items:center; justify-content:center;
+  width:40px; height:40px; padding:0;
+  transform:translateX(-50%);
   border:1px solid var(--gold-soft); border-radius:999px;
   background:linear-gradient(135deg,var(--maroon-soft),var(--maroon-deep));
   color:var(--gold-soft);
   box-shadow:0 12px 28px -10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(232,205,140,.12);
-  font-size:.88rem; font-weight:600; letter-spacing:.02em;
   transition:transform .3s var(--ease),box-shadow .3s var(--ease),filter .3s var(--ease);
 }
 .ambient-music-button:hover{
-  transform:translateY(-3px);
+  transform:translateX(-50%) translateY(-2px);
   box-shadow:0 16px 34px -10px rgba(0,0,0,.65),0 0 24px rgba(201,162,75,.22);
   filter:brightness(1.08);
 }
@@ -611,9 +611,12 @@ h1,h2,h3,h4{ font-family:var(--font-display); font-weight:400; line-height:1.25;
   background:linear-gradient(135deg,var(--gold-soft),var(--gold) 55%,var(--gold-dim));
   color:var(--maroon-deep); border-color:var(--gold-soft);
 }
+@media (max-width:900px){
+  .ambient-music-button{ left:auto; right:70px; top:15px; transform:none; }
+  .ambient-music-button:hover{ transform:translateY(-2px); }
+}
 @media (max-width:480px){
-  .ambient-music-button{ left:1rem; bottom:1rem; padding:.68rem; }
-  .ambient-music-button span{ display:none; }
+  .ambient-music-button{ right:64px; top:15px; width:40px; height:40px; }
   .ambient-music-button svg{ width:22px; height:22px; }
 }
 
