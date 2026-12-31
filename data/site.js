@@ -37,7 +37,6 @@ export const members = [
   { name: "সৌভিক পাল", role: "সহ-সম্পাদক", photo: "" },   // 6: "/images/members/member6.jpg"
   { name: "সায়ন সাহা", role: "সহ-সম্পাদক", photo: "" },   // 8: "/images/members/member8.jpg"
   { name: "অরিন্দম পোদ্দার", role: "সহ-সম্পাদক", photo: "" },   // 9: "/images/members/member9.jpg"
-   { name: "অনিরুদ্ধ পাল", role: "[decided later]", photo: "" },   // 4: "/images/members/member4.jpg"
 ];
 
 // পথচলা: add a new year at the bottom

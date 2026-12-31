@@ -8,7 +8,6 @@ export default function AmbientMusic() {
   const gainRef = useRef(null);
   const nodesRef = useRef([]);
   const timerRef = useRef(null);
-  const phraseRef = useRef(0);
 
   const createReverb = (context) => {
     const length = context.sampleRate * 2.4;
@@ -40,7 +39,7 @@ export default function AmbientMusic() {
     filter.frequency.exponentialRampToValueAtTime(1050, startTime + duration);
     filter.Q.setValueAtTime(1.1, startTime);
     noteGain.gain.setValueAtTime(0.0001, startTime);
-    noteGain.gain.exponentialRampToValueAtTime(0.12, startTime + 0.025);
+    noteGain.gain.exponentialRampToValueAtTime(0.22, startTime + 0.025);
     noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
     filter.connect(noteGain);
     noteGain.connect(destination);
@@ -92,7 +91,7 @@ export default function AmbientMusic() {
       oscillator.type = index % 2 ? "triangle" : "sine";
       oscillator.frequency.setValueAtTime(frequency, context.currentTime);
       oscillator.detune.setValueAtTime(index % 2 ? 3 : -3, context.currentTime);
-      voiceGain.gain.setValueAtTime(index === 0 ? 0.018 : 0.009, context.currentTime);
+      voiceGain.gain.setValueAtTime(index === 0 ? 0.035 : 0.018, context.currentTime);
       oscillator.connect(voiceGain);
       voiceGain.connect(masterGain);
       oscillator.start();
@@ -119,7 +118,6 @@ export default function AmbientMusic() {
         const octave = index === 11 || index === 12 ? 2 : 1;
         playSitarNote(context, masterGain, yamanScale[scaleIndex] * octave, now + index * 0.72, 2.15);
       });
-      phraseRef.current = (phraseRef.current + 1) % 2;
       timerRef.current = window.setTimeout(schedulePhrase, phrase.length * 720 + 1700);
     };
     schedulePhrase();
@@ -139,7 +137,7 @@ export default function AmbientMusic() {
 
     if (muted) {
       gain.setValueAtTime(Math.max(gain.value, 0.0001), now);
-      gain.exponentialRampToValueAtTime(0.13, now + 1.2);
+      gain.exponentialRampToValueAtTime(0.42, now + 1.2);
       setMuted(false);
     } else {
       gain.setValueAtTime(Math.max(gain.value, 0.0001), now);
